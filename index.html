@@ -1,0 +1,2756 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a74da" id="themeMeta">
+<title>رصيدي | حسابات الزبائن</title>
+<style>
+:root{
+  --bg:#f2f4f8;
+  --surface:#ffffff;
+  --surface-2:#f6f8fb;
+  --surface-3:#eef2f7;
+  --ink:#131b24;
+  --ink-2:#3a4756;
+  --muted:#687686;
+  --line:#e3e8f0;
+  --line-strong:#cfd7e3;
+  --primary:#0a74da;
+  --primary-2:#0559ab;
+  --primary-soft:#e8f3ff;
+  --primary-border:#c4dffb;
+  --green:#118357;
+  --green-soft:#e6f6ef;
+  --green-border:#bde5d4;
+  --red:#c63748;
+  --red-soft:#ffedf0;
+  --red-border:#f6c8ce;
+  --amber:#a86800;
+  --amber-soft:#fff5e0;
+  --amber-border:#f2daa5;
+  --purple:#5e45c8;
+  --purple-soft:#f1edff;
+  --purple-border:#d8cefb;
+  --hero-bg:linear-gradient(145deg,#0c7ee8 0%,#065bb0 58%,#044589 100%);
+  --hero-accent:#f5d07a;
+  --topbar-bg:rgba(242,244,248,.86);
+  --nav-bg:rgba(255,255,255,.92);
+  --backdrop:rgba(12,18,28,.46);
+  --shadow-xs:0 2px 8px rgba(16,32,52,.04);
+  --shadow-sm:0 6px 20px rgba(16,32,52,.06);
+  --shadow-lg:0 16px 40px rgba(12,24,42,.18);
+  --radius-xl:26px;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --nav-h:68px;
+}
+
+[data-theme="dark"]{
+  --bg:#0b0e14;
+  --surface:#141923;
+  --surface-2:#1b2230;
+  --surface-3:#222b3c;
+  --ink:#f1f4f9;
+  --ink-2:#c8d1de;
+  --muted:#8d9aae;
+  --line:#252f40;
+  --line-strong:#344157;
+  --primary:#d7af5a;
+  --primary-2:#b9913b;
+  --primary-soft:rgba(215,175,90,.14);
+  --primary-border:rgba(215,175,90,.34);
+  --green:#3bc48d;
+  --green-soft:rgba(59,196,141,.13);
+  --green-border:rgba(59,196,141,.3);
+  --red:#f06575;
+  --red-soft:rgba(240,101,117,.14);
+  --red-border:rgba(240,101,117,.32);
+  --amber:#f0b649;
+  --amber-soft:rgba(240,182,73,.14);
+  --amber-border:rgba(240,182,73,.32);
+  --purple:#9f8cf7;
+  --purple-soft:rgba(159,140,247,.15);
+  --purple-border:rgba(159,140,247,.34);
+  --hero-bg:linear-gradient(145deg,#1d2230 0%,#141822 52%,#1f1a10 100%);
+  --hero-accent:#e6c270;
+  --topbar-bg:rgba(11,14,20,.84);
+  --nav-bg:rgba(20,25,35,.94);
+  --backdrop:rgba(0,0,0,.66);
+  --shadow-xs:0 2px 10px rgba(0,0,0,.22);
+  --shadow-sm:0 10px 26px rgba(0,0,0,.32);
+  --shadow-lg:0 20px 48px rgba(0,0,0,.55);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"SF Pro Arabic","Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;
+  line-height:1.45;
+  overflow-x:hidden;
+  transition:background .2s,color .2s;
+}
+body.modal-open{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;transition:transform .12s,background .15s,opacity .15s,border-color .15s}
+button:active:not(:disabled){transform:scale(.975)}
+button:disabled{opacity:.44;cursor:not-allowed;transform:none}
+svg{display:block;flex-shrink:0}
+.ltr-num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+
+/* Top Bar */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+}
+.topbar-inner{
+  max-width:780px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:40px;height:40px;border-radius:14px;
+  background:var(--primary);color:#fff;
+  display:grid;place-items:center;
+  box-shadow:var(--shadow-xs);
+  flex-shrink:0;
+}
+[data-theme="dark"] .logo{color:#111318}
+.brand-txt{min-width:0}
+.brand-txt h1{font-size:17px;margin:0;font-weight:800;line-height:1.2}
+.brand-sub{
+  font-size:11.5px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:205px;margin-top:2px;
+}
+.top-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.icon-btn{
+  width:38px;height:38px;border-radius:13px;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--ink-2);
+  display:grid;place-items:center;
+  box-shadow:var(--shadow-xs);
+}
+.icon-btn:hover{border-color:var(--line-strong)}
+.icon-btn.active{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border)}
+
+/* Main Shell */
+main{
+  max-width:780px;
+  margin:0 auto;
+  padding:12px 14px calc(var(--nav-h) + 30px + env(safe-area-inset-bottom));
+}
+.view{display:none;animation:fadeSlide .18s ease}
+.view.active{display:block}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Generic Card */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:16px;
+  box-shadow:var(--shadow-xs);
+  margin-bottom:13px;
+}
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin:16px 4px 10px;
+}
+.sec-head h2{font-size:15.5px;margin:0;font-weight:800}
+.sec-link{font-size:12.5px;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:3px}
+.hint{font-size:12px;color:var(--muted)}
+
+/* Customer Horizontal Strip (Home) */
+.cust-strip-wrap{
+  display:flex;align-items:center;gap:8px;
+  overflow-x:auto;padding:2px 1px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin-bottom:10px;
+}
+.cust-strip-wrap::-webkit-scrollbar{display:none}
+.c-pill{
+  flex:0 0 auto;
+  min-width:118px;max-width:170px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:9px 12px;
+  text-align:right;
+  box-shadow:var(--shadow-xs);
+  display:flex;flex-direction:column;gap:2px;
+}
+.c-pill.active{
+  background:var(--primary-soft);
+  border-color:var(--primary);
+}
+.c-pill-name{
+  font-size:12.5px;font-weight:750;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.c-pill-bal{
+  font-size:13.5px;font-weight:800;
+  color:var(--green);direction:ltr;text-align:right;
+  unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+}
+.c-pill-bal.neg{color:var(--red)}
+.c-pill.add-pill{
+  min-width:auto;padding:9px 13px;
+  align-items:center;justify-content:center;flex-direction:row;gap:5px;
+  border-style:dashed;color:var(--primary);font-size:12.5px;font-weight:750;
+  height:56px;
+}
+
+/* Hero Balance Card */
+.hero-card{
+  background:var(--hero-bg);
+  color:#fff;
+  border-radius:var(--radius-xl);
+  padding:20px 18px 18px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:13px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+}
+[data-theme="dark"] .hero-card{border-color:rgba(215,175,90,.28)}
+.hero-card::after{
+  content:"";
+  position:absolute;
+  width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);
+  top:-80px;left:-70px;pointer-events:none;
+}
+[data-theme="dark"] .hero-card::after{
+  background:radial-gradient(circle,rgba(215,175,90,.22),transparent 70%);
+}
+.hero-top{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:10px;position:relative;z-index:1;
+}
+.hero-cust-wrap{min-width:0}
+.hero-kicker{font-size:12px;color:rgba(255,255,255,.78);display:flex;align-items:center;gap:6px}
+.hero-name{
+  font-size:18px;font-weight:800;margin:2px 0 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hero-meta-line{
+  font-size:12px;color:rgba(255,255,255,.82);margin-top:4px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.hero-meta-line a{color:var(--hero-accent);text-decoration:none;direction:ltr;display:inline-block}
+.hero-edit-btn{
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;
+  padding:8px 11px;
+  font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;
+  flex-shrink:0;
+}
+.hero-edit-btn:hover{background:rgba(255,255,255,.24)}
+.hero-balance{
+  font-size:clamp(34px,9vw,46px);
+  font-weight:850;
+  letter-spacing:-0.8px;
+  margin:14px 0 12px;
+  direction:ltr;text-align:right;
+  unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+  line-height:1.1;
+  position:relative;z-index:1;
+}
+.hero-balance.neg{color:#ffd0d6}
+[data-theme="dark"] .hero-balance{color:var(--hero-accent)}
+[data-theme="dark"] .hero-balance.neg{color:#ff8f9d}
+.hero-chips{
+  display:flex;gap:7px;flex-wrap:wrap;
+  margin-bottom:16px;position:relative;z-index:1;
+}
+.hero-chip{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.16);
+  color:#f4f8ff;
+  border-radius:99px;
+  padding:5px 10px;
+  font-size:11.5px;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.hero-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  position:relative;z-index:1;
+}
+.hero-btn{
+  border-radius:14px;
+  padding:12px 10px;
+  font-size:13.5px;font-weight:750;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.hero-btn.light{background:#fff;color:#0559ab}
+[data-theme="dark"] .hero-btn.light{background:var(--primary);color:#141417}
+.hero-btn.glass{background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.22)}
+
+/* Mini Overview Grid */
+.overview-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;
+}
+.mini-stat{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:13px 14px;
+  box-shadow:var(--shadow-xs);
+  display:flex;flex-direction:column;gap:4px;
+  text-align:right;
+  width:100%;
+}
+.mini-stat-label{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.mini-stat-val{
+  font-size:20px;font-weight:800;color:var(--ink);
+  direction:ltr;text-align:right;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+}
+.mini-stat-val.pos{color:var(--green)}
+.mini-stat-val.neg{color:var(--red)}
+
+/* Forms & Inputs */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--ink-2);font-weight:700}
+input,select{
+  width:100%;
+  background:var(--surface-2);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:12px 12px;
+  min-height:48px;
+  outline:none;
+  min-width:0;max-width:100%;
+  color:var(--ink);
+  font-size:15px;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+input:focus,select:focus{
+  background:var(--surface);
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--primary-soft);
+}
+input:disabled,select:disabled{opacity:.52;cursor:not-allowed}
+input[type=number]{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+input[type=date]{direction:ltr;-webkit-appearance:none;appearance:none}
+
+.search-box{position:relative;display:flex;align-items:center}
+.search-box svg{position:absolute;right:12px;color:var(--muted);pointer-events:none}
+.search-box input{padding-right:38px}
+
+/* Active Customer Banner in Record Tab */
+.target-banner{
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  border-radius:16px;
+  padding:11px 13px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:14px;
+}
+.target-banner.warn{
+  background:var(--red-soft);
+  border-color:var(--red-border);
+}
+.target-info{min-width:0}
+.target-label{font-size:11px;color:var(--muted);font-weight:650}
+.target-name{
+  font-size:14.5px;font-weight:800;color:var(--primary);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.target-banner.warn .target-name{color:var(--red)}
+.target-bal{font-size:12px;color:var(--ink-2);margin-top:1px}
+.target-switch{
+  background:var(--surface);
+  color:var(--primary);
+  border:1px solid var(--primary-border);
+  border-radius:11px;
+  padding:8px 11px;
+  font-size:12px;font-weight:750;
+  flex-shrink:0;
+}
+
+/* Quick Entry Hint Pills */
+.quick-mode{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  background:var(--surface-3);
+  border-radius:13px;
+  padding:4px;
+  margin-bottom:14px;
+}
+.qm-btn{
+  border-radius:10px;
+  padding:8px 6px;
+  font-size:12.5px;font-weight:750;
+  color:var(--muted);
+}
+.qm-btn.active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--shadow-xs);
+}
+
+/* Receipt Calc Box */
+.receipt{
+  margin-top:14px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  display:grid;gap:9px;
+}
+.receipt-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13px;
+}
+.receipt-row span{color:var(--muted)}
+.receipt-row strong{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--ink)}
+.receipt-row.rise strong{color:var(--amber)}
+.receipt-row.add strong{color:var(--green)}
+.receipt-row.total{
+  margin-top:4px;padding-top:11px;
+  border-top:1.5px dashed var(--line-strong);
+  font-size:14.5px;font-weight:750;
+}
+.receipt-row.total strong{font-size:22px;color:var(--green)}
+
+/* Buttons */
+.btn-primary{
+  width:100%;
+  background:var(--primary);
+  color:#fff;
+  border-radius:16px;
+  padding:14px 16px;
+  font-size:15px;font-weight:800;
+  margin-top:14px;
+  box-shadow:var(--shadow-xs);
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+[data-theme="dark"] .btn-primary{color:#141417}
+.btn-soft{
+  background:var(--primary-soft);color:var(--primary);
+  border:1px solid var(--primary-border);
+  border-radius:13px;padding:10px 13px;
+  font-size:12.5px;font-weight:750;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.btn-ghost{
+  background:var(--surface-3);color:var(--ink-2);
+  border-radius:13px;padding:10px 13px;
+  font-size:12.5px;font-weight:700;
+}
+.btn-warn{
+  background:var(--amber-soft);color:var(--amber);
+  border:1px solid var(--amber-border);
+  border-radius:13px;padding:10px 13px;
+  font-size:12.5px;font-weight:750;
+}
+.btn-danger{
+  background:var(--red-soft);color:var(--red);
+  border:1px solid var(--red-border);
+  border-radius:13px;padding:10px 13px;
+  font-size:12.5px;font-weight:750;
+}
+.actions-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Segmented Controls & Period Pills */
+.segmented{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:var(--surface-3);
+  border-radius:14px;padding:4px;
+  margin-bottom:11px;
+}
+.seg-btn{
+  border-radius:11px;padding:9px 8px;
+  font-size:13px;font-weight:750;color:var(--muted);
+}
+.seg-btn.active{
+  background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow-xs);
+}
+.period-pills{
+  display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;
+}
+.p-chip{
+  border-radius:99px;padding:7px 13px;
+  font-size:12px;font-weight:700;
+  background:var(--surface-2);color:var(--muted);
+  border:1px solid var(--line);
+}
+.p-chip.active{
+  background:var(--primary-soft);color:var(--primary);
+  border-color:var(--primary-border);
+}
+
+/* Report KPI Grid */
+.kpi-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;
+}
+.kpi-tile{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:11px 12px;
+}
+.kpi-tile span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.kpi-tile strong{
+  font-size:17px;font-weight:800;color:var(--ink);
+  direction:ltr;display:inline-block;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+}
+.kpi-tile.amber strong{color:var(--amber)}
+.kpi-tile.green strong{color:var(--green)}
+.kpi-reset-bar{
+  margin-top:8px;
+  background:var(--purple-soft);
+  border:1px solid var(--purple-border);
+  color:var(--purple);
+  border-radius:12px;
+  padding:8px 12px;
+  font-size:12px;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+/* Ledger Entry Cards */
+.ledger-list{display:flex;flex-direction:column;gap:10px}
+.entry-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:13px 14px;
+  box-shadow:var(--shadow-xs);
+}
+.entry-card.reset-entry{
+  background:var(--purple-soft);
+  border-color:var(--purple-border);
+}
+.entry-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.entry-left{display:flex;align-items:center;gap:10px;min-width:0}
+.entry-ico{
+  width:38px;height:38px;border-radius:13px;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.entry-ico.sale{background:var(--amber-soft);color:var(--amber)}
+.entry-ico.topup{background:var(--green-soft);color:var(--green)}
+.entry-ico.reset{background:var(--surface);color:var(--purple);border:1px solid var(--purple-border)}
+.entry-info{min-width:0}
+.entry-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.entry-type{font-size:13.5px;font-weight:800;color:var(--ink)}
+.badge{
+  font-size:10.5px;font-weight:750;
+  border-radius:99px;padding:3px 8px;
+  background:var(--primary-soft);color:var(--primary);
+  white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis;
+}
+.entry-date{font-size:11.5px;color:var(--muted);margin-top:2px}
+.entry-remain-box{text-align:left;flex-shrink:0}
+.entry-remain-lbl{font-size:10.5px;color:var(--muted)}
+.entry-remain-val{
+  font-size:16.5px;font-weight:850;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+  color:var(--green);
+}
+.entry-remain-val.neg{color:var(--red)}
+.entry-stats{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-top:10px;padding-top:9px;
+  border-top:1px solid var(--line);
+}
+.entry-card.reset-entry .entry-stats{border-top-color:var(--purple-border)}
+.stat-chip{
+  background:var(--surface-2);
+  border-radius:10px;
+  padding:5px 9px;
+  font-size:12px;
+  color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.entry-card.reset-entry .stat-chip{background:var(--surface)}
+.stat-chip strong{font-weight:800;color:var(--ink)}
+.entry-note{
+  margin-top:8px;font-size:12px;color:var(--ink-2);
+  background:var(--surface-2);border-radius:10px;padding:7px 10px;
+  line-height:1.5;
+}
+.entry-card.reset-entry .entry-note{background:var(--surface)}
+.entry-foot{
+  display:flex;align-items:center;justify-content:flex-start;gap:7px;
+  margin-top:10px;padding-top:9px;
+  border-top:1px dashed var(--line);
+  flex-wrap:wrap;
+}
+.entry-card.reset-entry .entry-foot{border-top-color:var(--purple-border)}
+.mini-act{
+  display:inline-flex;align-items:center;gap:4px;
+  border-radius:10px;padding:6px 10px;
+  font-size:11.5px;font-weight:750;
+  background:var(--surface-3);color:var(--ink-2);
+}
+.mini-act:hover{background:var(--primary-soft);color:var(--primary)}
+.mini-act.del{background:var(--red-soft);color:var(--red)}
+
+/* Customers Directory List */
+.cust-dir-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.cust-row{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:12px 13px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-shadow:var(--shadow-xs);
+  transition:border-color .15s,background .15s;
+}
+.cust-row.active{
+  border-color:var(--primary);
+  background:var(--primary-soft);
+}
+.cust-row-main{
+  display:flex;align-items:center;gap:11px;min-width:0;flex:1;
+  text-align:right;
+}
+.avatar{
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;
+  font-size:16px;font-weight:850;color:#fff;flex-shrink:0;
+}
+.cust-row-info{min-width:0}
+.cust-row-name{
+  font-size:14.5px;font-weight:800;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:6px;
+}
+.active-dot{
+  font-size:10px;font-weight:800;
+  background:var(--primary);color:#fff;
+  padding:2px 7px;border-radius:99px;flex-shrink:0;
+}
+[data-theme="dark"] .active-dot{color:#141417}
+.cust-row-sub{
+  font-size:11.5px;color:var(--muted);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cust-row-side{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cust-row-bal{
+  font-size:15.5px;font-weight:850;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+  color:var(--green);
+}
+.cust-row-bal.neg{color:var(--red)}
+.row-edit-btn{
+  width:34px;height:34px;border-radius:11px;
+  background:var(--surface-2);border:1px solid var(--line);
+  color:var(--ink-2);
+  display:grid;place-items:center;
+}
+.cust-row.active .row-edit-btn{background:var(--surface)}
+
+/* Backup Tiles */
+.backup-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.backup-tile{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px 12px;
+  display:flex;align-items:center;gap:10px;
+  text-align:right;width:100%;
+}
+.backup-tile:hover{border-color:var(--primary-border);background:var(--primary-soft)}
+.b-ico{
+  width:36px;height:36px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--primary);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.b-title{font-size:13px;font-weight:800;color:var(--ink)}
+.b-sub{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* Bottom Navigation Bar */
+.bottom-nav{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  z-index:50;
+  background:var(--nav-bg);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--line);
+  padding:6px 10px calc(8px + env(safe-area-inset-bottom));
+}
+.bottom-nav-inner{
+  max-width:780px;margin:auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+}
+.nav-tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:7px 4px;border-radius:14px;
+  color:var(--muted);font-size:11px;font-weight:700;
+}
+.nav-tab.active{color:var(--primary)}
+.nav-tab .nav-ico{
+  width:42px;height:28px;border-radius:99px;
+  display:grid;place-items:center;
+  transition:background .15s;
+}
+.nav-tab.active .nav-ico{background:var(--primary-soft)}
+
+/* Bottom Sheet Modals */
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:var(--backdrop);
+  display:none;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.sheet-backdrop.open{display:flex;animation:bgFade .16s ease}
+@keyframes bgFade{from{opacity:0}to{opacity:1}}
+.sheet{
+  width:100%;max-width:600px;
+  max-height:90dvh;
+  background:var(--surface);
+  border-radius:26px 26px 0 0;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+  animation:sheetUp .22s cubic-bezier(.22,.85,.35,1);
+}
+@keyframes sheetUp{from{transform:translateY(34px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet-handle{
+  width:40px;height:4px;border-radius:99px;
+  background:var(--line-strong);
+  margin:9px auto 2px;flex-shrink:0;
+}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 18px 12px;
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+.sheet-head h3{margin:0;font-size:16.5px;font-weight:850}
+.sheet-head .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.sheet-close{
+  width:34px;height:34px;border-radius:99px;
+  background:var(--surface-3);color:var(--ink-2);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.sheet-body{
+  padding:14px 18px calc(22px + env(safe-area-inset-bottom));
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.reset-box{
+  margin-top:16px;padding:14px;
+  border-radius:18px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+}
+.reset-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.reset-head strong{font-size:13.5px}
+.reset-badge{
+  font-size:11.5px;font-weight:800;
+  border-radius:99px;padding:3px 10px;
+  background:var(--surface);border:1px solid var(--line);color:var(--muted);
+}
+.reset-badge.pos{background:var(--green-soft);border-color:var(--green-border);color:var(--green)}
+.reset-badge.neg{background:var(--red-soft);border-color:var(--red-border);color:var(--red)}
+.reset-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.danger-zone{
+  margin-top:14px;padding-top:14px;
+  border-top:1px dashed var(--line-strong);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.reset-notice{
+  background:var(--purple-soft);
+  border:1px solid var(--purple-border);
+  color:var(--purple);
+  border-radius:13px;
+  padding:10px 12px;
+  font-size:12px;line-height:1.6;
+  margin-bottom:12px;
+}
+.picker-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+
+/* Confirm Modal (always above sheets) */
+.confirm-backdrop{
+  position:fixed;inset:0;z-index:220;
+  background:var(--backdrop);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.confirm-backdrop.open{display:flex;animation:bgFade .14s ease}
+.confirm-box{
+  width:100%;max-width:360px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:20px 18px 16px;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+}
+.confirm-ico{
+  width:48px;height:48px;border-radius:16px;
+  margin:0 auto 12px;
+  display:grid;place-items:center;
+  background:var(--red-soft);color:var(--red);
+}
+.confirm-ico.warn{background:var(--amber-soft);color:var(--amber)}
+.confirm-ico.info{background:var(--primary-soft);color:var(--primary)}
+.confirm-title{font-size:16px;font-weight:850;margin:0 0 7px}
+.confirm-msg{font-size:13px;color:var(--muted);line-height:1.7;white-space:pre-line;margin:0 0 18px}
+.confirm-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.confirm-btns button{padding:12px;border-radius:14px;font-size:13.5px;font-weight:800}
+
+/* Empty & Footnote */
+.empty{
+  text-align:center;padding:28px 14px;color:var(--muted);
+}
+.empty-ico{
+  width:52px;height:52px;border-radius:18px;
+  background:var(--surface-3);color:var(--muted);
+  display:grid;place-items:center;margin:0 auto 10px;
+}
+.empty strong{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+.empty span{font-size:12px;line-height:1.6}
+.footnote{
+  text-align:center;color:var(--muted);font-size:11px;
+  padding:10px 12px 4px;line-height:1.75;
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%) translateY(12px);
+  background:#151c26;color:#fff;
+  padding:11px 16px;border-radius:14px;
+  font-size:12.5px;font-weight:650;
+  box-shadow:var(--shadow-lg);
+  z-index:260;max-width:90%;text-align:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .18s;
+}
+[data-theme="dark"] .toast{background:#eef2f7;color:#11151d}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(min-width:640px){
+  .sheet-backdrop{align-items:center;padding:20px}
+  .sheet{border-radius:26px;max-height:84dvh}
+  .sheet-handle{display:none}
+  .sheet-head{padding-top:16px}
+  .bottom-nav{
+    left:50%;right:auto;bottom:14px;transform:translateX(-50%);
+    width:min(540px,calc(100% - 28px));
+    border-radius:22px;border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);padding:6px 10px;
+  }
+  main{padding-bottom:110px}
+  .toast{bottom:96px}
+}
+@media(max-width:380px){
+  .grid{gap:9px}
+  input,select{padding:11px 10px;font-size:14px}
+  .hero-card{padding:17px 15px 15px}
+  .backup-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- الشريط العلوي -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+      </div>
+      <div class="brand-txt">
+        <h1>رصيدي</h1>
+        <div class="brand-sub" id="topSubTitle">اليوم</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="togglePrivacyBtn" title="إخفاء أو إظهار الأرصدة" aria-label="إخفاء أو إظهار الأرصدة"></button>
+      <button type="button" class="icon-btn" id="toggleThemeBtn" title="تغيير المظهر" aria-label="تغيير المظهر"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- التبويب 1: الرئيسية -->
+  <section class="view active" id="view-home" aria-label="الرئيسية">
+    <div class="cust-strip-wrap" id="homeCustomerStrip"></div>
+
+    <div class="hero-card" id="heroCard">
+      <div class="hero-top">
+        <div class="hero-cust-wrap">
+          <div class="hero-kicker">
+            <span>الرصيد الحالي</span>
+            <span id="heroDateChip" style="opacity:.75"></span>
+          </div>
+          <div class="hero-name" id="heroCustomerName">لا يوجد زبون</div>
+          <div class="hero-meta-line" id="heroMetaLine" style="display:none"></div>
+        </div>
+        <button type="button" class="hero-edit-btn" id="heroEditCustomerBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          <span>تعديل</span>
+        </button>
+      </div>
+
+      <div class="hero-balance" id="currentBalance">0</div>
+
+      <div class="hero-chips">
+        <span class="hero-chip" id="entriesCount">0 حركة مسجلة</span>
+        <span class="hero-chip" id="lastUpdate">جاهز للبدء</span>
+        <span class="hero-chip" id="activeRatePill">قيمة المادة: —</span>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="hero-btn light" id="openTopUpBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>إضافة رصيد</span>
+        </button>
+        <button type="button" class="hero-btn glass" id="goRecordBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>تسجيل بيع</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+      <button type="button" class="mini-stat" id="jumpCustomersCard">
+        <span class="mini-stat-label">عدد حسابات الزبائن</span>
+        <strong class="mini-stat-val" id="totalCustomersPill">0</strong>
+      </button>
+      <button type="button" class="mini-stat" id="jumpAllHistoryCard">
+        <span class="mini-stat-label">مجموع كل الأرصدة</span>
+        <strong class="mini-stat-val pos" id="totalAllBalancesPill">0</strong>
+      </button>
+    </div>
+
+    <div class="sec-head">
+      <h2>آخر حركات الزبون</h2>
+      <button type="button" class="sec-link" id="seeAllHistoryBtn">عرض الكل ←</button>
+    </div>
+    <div class="ledger-list" id="recentList"></div>
+  </section>
+
+  <!-- التبويب 2: تسجيل حركة -->
+  <section class="view" id="view-record" aria-label="تسجيل حركة">
+    <div class="card">
+      <div class="target-banner" id="formCustomerBanner">
+        <div class="target-info">
+          <div class="target-label">الحركة تُسجّل في حساب:</div>
+          <div class="target-name" id="formCustomerName">—</div>
+          <div class="target-bal" id="formCustomerBal">الرصيد الحالي: 0</div>
+        </div>
+        <button type="button" class="target-switch" id="switchCustomerBtn">تغيير</button>
+      </div>
+
+      <div class="quick-mode" role="group" aria-label="نوع التركيز">
+        <button type="button" class="qm-btn active" id="modeSaleBtn">بيع مادة</button>
+        <button type="button" class="qm-btn" id="modeTopupBtn">إضافة مبلغ فقط</button>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="entryDate">التاريخ</label>
+          <input id="entryDate" type="date">
+        </div>
+        <div class="field" id="materialFieldWrap">
+          <label for="material">المادة (العدد)</label>
+          <input id="material" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="addAmount">إضافة مبلغ للرصيد</label>
+          <input id="addAmount" type="number" min="0" step="any" inputmode="decimal" value="0">
+        </div>
+        <div class="field" id="rateFieldWrap">
+          <label for="rate">قيمة المادة الواحدة</label>
+          <input id="rate" type="number" min="0" step="any" inputmode="decimal" value="150">
+        </div>
+        <div class="field full">
+          <label for="entryNote">ملاحظة (اختياري)</label>
+          <input id="entryNote" type="text" placeholder="تفاصيل إضافية للحركة">
+        </div>
+      </div>
+
+      <div class="receipt">
+        <div class="receipt-row"><span>الرصيد السابق للزبون</span><strong id="prevPreview">0</strong></div>
+        <div class="receipt-row add"><span>المبلغ المضاف</span><strong id="addPreview">+ 0</strong></div>
+        <div class="receipt-row rise"><span>الصاعد (المادة × القيمة)</span><strong id="risePreview">0</strong></div>
+        <div class="receipt-row total"><span>الباقي بعد الحركة</span><strong id="remainingPreview">0</strong></div>
+      </div>
+
+      <button type="button" class="btn-primary" id="saveBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <span id="saveBtnLabel">حفظ الحركة</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- التبويب 3: السجل والتقارير -->
+  <section class="view" id="view-history" aria-label="السجل والتقارير">
+    <div class="card">
+      <div class="segmented" role="tablist" aria-label="نطاق العرض">
+        <button type="button" class="seg-btn active" id="scopeCustomerBtn" data-scope="customer">الزبون المختار فقط</button>
+        <button type="button" class="seg-btn" id="scopeAllBtn" data-scope="all">جميع الزبائن</button>
+      </div>
+
+      <div class="period-pills" role="group" aria-label="فترة التقرير">
+        <button type="button" class="p-chip active" data-period="week">آخر 7 أيام</button>
+        <button type="button" class="p-chip" data-period="month">هذا الشهر</button>
+        <button type="button" class="p-chip" data-period="all">كل الفترات</button>
+      </div>
+
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchHistory" type="search" placeholder="ابحث بالاسم، رقم المادة، التاريخ، تصفير، أو ملاحظة">
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile"><span>عدد الحركات</span><strong id="reportCount">0</strong></div>
+        <div class="kpi-tile"><span>مجموع المواد</span><strong id="reportMaterials">0</strong></div>
+        <div class="kpi-tile amber"><span>مجموع الصاعد (المبيعات)</span><strong id="reportRise">0</strong></div>
+        <div class="kpi-tile green"><span>مجموع الإضافات</span><strong id="reportAdded">0</strong></div>
+      </div>
+      <div class="kpi-reset-bar" id="reportResetRow" style="display:none">
+        <span>مرات تصفير الرصيد (<span id="reportScopeHint">—</span>)</span>
+        <strong class="ltr-num" id="reportResets">0</strong>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:8px">
+      <h2>سجل الحركات</h2>
+      <span class="hint" id="historyCountHint">0 حركة</span>
+    </div>
+    <div class="ledger-list" id="history"></div>
+  </section>
+
+  <!-- التبويب 4: الزبائن والنسخ الاحتياطي -->
+  <section class="view" id="view-customers" aria-label="الزبائن والبيانات">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <div>
+          <div style="font-size:16px;font-weight:850">دليل الزبائن</div>
+          <div class="hint" id="dirSummaryHint">كل رصيد مستقل تماماً عن البقية</div>
+        </div>
+        <button type="button" class="btn-soft" id="openAddCustomerBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>زبون جديد</span>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="customerSearch" type="search" placeholder="ابحث باسم الزبون أو رقم الهاتف...">
+      </div>
+
+      <div class="cust-dir-list" id="customersList"></div>
+    </div>
+
+    <div class="sec-head">
+      <h2>النسخ الاحتياطي والتصدير</h2>
+      <span class="hint">محلي على الجهاز</span>
+    </div>
+    <div class="card">
+      <div class="backup-grid">
+        <button type="button" class="backup-tile" id="exportBtn">
+          <span class="b-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          <span><div class="b-title">تصدير JSON</div><div class="b-sub">نسخة احتياطية كاملة</div></span>
+        </button>
+        <button type="button" class="backup-tile" id="restoreBtn">
+          <span class="b-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+          <span><div class="b-title">استيراد نسخة</div><div class="b-sub">يدعم v1 و v2</div></span>
+        </button>
+        <button type="button" class="backup-tile" id="csvCustomerBtn">
+          <span class="b-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+          <span><div class="b-title">CSV الزبون</div><div class="b-sub">كشف الحساب الحالي</div></span>
+        </button>
+        <button type="button" class="backup-tile" id="csvAllBtn">
+          <span class="b-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="10" y1="9" x2="10" y2="21"/></svg></span>
+          <span><div class="b-title">CSV الكل</div><div class="b-sub">كل حسابات الزبائن</div></span>
+        </button>
+      </div>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <p class="footnote">تُحفظ حسابات الزبائن والحركات تلقائياً داخل المتصفح على هذا الجهاز. كل بيع أو إضافة أو تصفير يؤثر على حساب الزبون المرتبط به فقط. استخدم «تصدير JSON» للاحتفاظ بنسخة احتياطية كاملة.</p>
+  </section>
+</main>
+
+<!-- شريط التنقل السفلي -->
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-tab active" data-tab="home">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg></span>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="record">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+      <span>تسجيل</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="history">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+      <span>السجل</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="customers">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <span>الزبائن</span>
+    </button>
+  </div>
+</nav>
+
+<!-- نافذة: إضافة زبون جديد -->
+<div class="sheet-backdrop" id="addCustomerSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="addCustTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div><h3 id="addCustTitle">إضافة زبون جديد</h3><div class="sub">حساب مستقل برصيد خاص</div></div>
+      <button type="button" class="sheet-close" data-close="addCustomerSheet" aria-label="إغلاق">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="grid">
+        <div class="field full">
+          <label for="newCustName">اسم الزبون *</label>
+          <input id="newCustName" type="text" placeholder="مثال: أحمد علي" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="newCustPhone">رقم الهاتف (اختياري)</label>
+          <input id="newCustPhone" type="tel" placeholder="0770..." dir="ltr" style="text-align:right">
+        </div>
+        <div class="field">
+          <label for="newCustRate">قيمة المادة الافتراضية</label>
+          <input id="newCustRate" type="number" min="0" step="any" inputmode="decimal" value="150">
+        </div>
+        <div class="field full">
+          <label for="newCustOpening">رصيد افتتاحي للزبون (اختياري)</label>
+          <input id="newCustOpening" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="field full">
+          <label for="newCustNote">ملاحظة (اختياري)</label>
+          <input id="newCustNote" type="text" placeholder="وصف مختصر للحساب">
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="confirmAddCustomer">حفظ حساب الزبون</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة: تعديل الزبون + تصفير الرصيد + حذف الحساب -->
+<div class="sheet-backdrop" id="editCustomerSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editCustTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div><h3 id="editCustTitle">إعدادات وتعديل الزبون</h3><div class="sub" id="editCustSub">—</div></div>
+      <button type="button" class="sheet-close" data-close="editCustomerSheet" aria-label="إغلاق">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="grid">
+        <div class="field full">
+          <label for="editCustName">اسم الزبون *</label>
+          <input id="editCustName" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="editCustPhone">رقم الهاتف</label>
+          <input id="editCustPhone" type="tel" dir="ltr" style="text-align:right">
+        </div>
+        <div class="field">
+          <label for="editCustRate">قيمة المادة الافتراضية</label>
+          <input id="editCustRate" type="number" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="field full">
+          <label for="editCustNote">ملاحظة</label>
+          <input id="editCustNote" type="text">
+        </div>
+      </div>
+      <div class="actions-row" style="margin-top:13px">
+        <button type="button" class="btn-primary" id="applyEditCustomer" style="margin-top:0;flex:1">حفظ التعديلات</button>
+        <button type="button" class="btn-ghost" data-close="editCustomerSheet" style="padding:14px 16px;border-radius:16px">إلغاء</button>
+      </div>
+
+      <!-- قسم تصفير الرصيد داخل خيارات التعديل -->
+      <div class="reset-box">
+        <div class="reset-head">
+          <strong>تصفير رصيد الحساب</strong>
+          <span class="reset-badge" id="resetCurrentPreview">الرصيد الحالي: 0</span>
+        </div>
+        <div class="reset-desc">
+          صفّر رصيد هذا الزبون فقط دون التأثير على باقي الزبائن. «مع الاحتفاظ بالسجل» يضيف قيد تصفير قابل للتراجع بحذفه، و«حذف السجل» يمسح حركات هذا الزبون ويبقي الحساب برصيد 0.
+        </div>
+        <div class="field" style="margin-bottom:11px">
+          <label for="resetNote">سبب / ملاحظة التصفير (اختياري)</label>
+          <input id="resetNote" type="text" placeholder="مثال: تصفية الحساب بالكامل">
+        </div>
+        <div class="grid" style="grid-template-columns:1fr">
+          <button type="button" class="btn-warn" id="resetKeepHistoryBtn" style="width:100%;padding:12px">تصفير مع الاحتفاظ بالسجل</button>
+          <button type="button" class="btn-danger" id="resetClearHistoryBtn" style="width:100%;padding:12px">تصفير وحذف السجل</button>
+        </div>
+      </div>
+
+      <div class="danger-zone">
+        <span class="hint">حذف الحساب بالكامل مع حركاته</span>
+        <button type="button" class="btn-danger" id="deleteCustomerBtn">حذف الزبون</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة: إضافة مبلغ للرصيد -->
+<div class="sheet-backdrop" id="topUpSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="topUpTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div><h3 id="topUpTitle">إضافة مبلغ للرصيد</h3><div class="sub" id="topUpCustSub">—</div></div>
+      <button type="button" class="sheet-close" data-close="topUpSheet" aria-label="إغلاق">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="grid">
+        <div class="field full">
+          <label for="topUpAmount">المبلغ المراد إضافته</label>
+          <input id="topUpAmount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="أدخل المبلغ">
+        </div>
+        <div class="field full">
+          <label for="topUpNote">ملاحظة (اختياري)</label>
+          <input id="topUpNote" type="text" placeholder="مثال: دفعة نقدية">
+        </div>
+      </div>
+      <div class="receipt" style="margin-top:12px">
+        <div class="receipt-row"><span>الرصيد الحالي</span><strong id="topUpPrevPreview">0</strong></div>
+        <div class="receipt-row total"><span>الرصيد بعد الإضافة</span><strong id="topUpAfterPreview">0</strong></div>
+      </div>
+      <button type="button" class="btn-primary" id="confirmTopUp">تأكيد الإضافة</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة: تعديل حركة -->
+<div class="sheet-backdrop" id="editEntrySheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editEntryTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div><h3 id="editEntryTitle">تعديل الحركة</h3><div class="sub" id="editCustomerLabel">—</div></div>
+      <button type="button" class="sheet-close" data-close="editEntrySheet" aria-label="إغلاق">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="reset-notice" id="editResetNotice" style="display:none">
+        هذا قيد تصفير رصيد؛ يبقي الرصيد 0 عند تاريخه. تقدر تعدّل التاريخ أو الملاحظة، أو تحذفه من السجل لإرجاع الرصيد السابق.
+      </div>
+      <input id="editId" type="hidden">
+      <div class="grid">
+        <div class="field"><label for="editDate">التاريخ</label><input id="editDate" type="date"></div>
+        <div class="field"><label for="editMaterial">المادة</label><input id="editMaterial" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="editAdded">المبلغ المضاف</label><input id="editAdded" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="editRate">قيمة المادة الواحدة</label><input id="editRate" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div class="field full"><label for="editNote">ملاحظة</label><input id="editNote" type="text"></div>
+      </div>
+      <div class="actions-row" style="margin-top:14px">
+        <button type="button" class="btn-primary" id="applyEdit" style="margin-top:0;flex:1">حفظ التعديل</button>
+        <button type="button" class="btn-ghost" data-close="editEntrySheet" style="padding:14px 16px;border-radius:16px">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة: اختيار سريع للزبون -->
+<div class="sheet-backdrop" id="pickerSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div><h3 id="pickerTitle">اختر حساب الزبون</h3><div class="sub">التبديل الفوري دون التأثير على البقية</div></div>
+      <button type="button" class="sheet-close" data-close="pickerSheet" aria-label="إغلاق">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pickerSearch" type="search" placeholder="ابحث باسم الزبون أو رقم الهاتف...">
+      </div>
+      <div class="picker-list" id="pickerList"></div>
+      <button type="button" class="btn-soft" id="pickerAddNewBtn" style="width:100%;margin-top:12px;padding:12px">＋ إضافة زبون جديد</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة التأكيد المدمجة (فوق جميع النوافذ) -->
+<div class="confirm-backdrop" id="confirmModal" aria-hidden="true">
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-ico" id="confirmIco"></div>
+    <h4 class="confirm-title" id="confirmTitle">تأكيد</h4>
+    <p class="confirm-msg" id="confirmMsg"></p>
+    <div class="confirm-btns">
+      <button type="button" class="btn-danger" id="confirmOkBtn">تأكيد</button>
+      <button type="button" class="btn-ghost" id="confirmCancelBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const KEY_V2 = 'rasidi_app_v2';
+const KEY_V1 = 'rasidi_app_v1';
+const KEY_UI = 'rasidi_ui_prefs_v1';
+
+let state = { version: 2, activeCustomerId: null, customers: [], entries: [] };
+let ui = { theme: 'light', hideBal: false, tab: 'home', scope: 'customer', period: 'week' };
+let targetEditCustomerId = null;
+let idSeq = 0;
+let toastTimer = null;
+let confirmResolver = null;
+
+const AVATAR_COLORS = ['#0a74da','#118357','#6a4fd4','#c46a10','#b83b5e','#1e829c','#4e6378','#8b5a2b'];
+const ICONS = {
+  eye: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+  moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  sun: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+  sale: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  topup: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>',
+  reset: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>',
+  copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  edit: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+  gear: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>',
+  warnBig: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  trashBig: '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  infoBig: '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+};
+
+const uid = (prefix) => `${prefix}_${Date.now().toString(36)}_${(++idSeq).toString(36)}_${Math.random().toString(36).slice(2,6)}`;
+const nowISO = () => `${new Date().toISOString()}-${String(++idSeq).padStart(6,'0')}`;
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+const formatDate = (iso) => String(iso || '').split('-').reverse().join('/');
+const num = n => { const v = Number(n); return Number.isFinite(v) ? v : 0; };
+const round4 = n => {
+  const r = Math.round((num(n) + Number.EPSILON) * 10000) / 10000;
+  return r === 0 ? 0 : r;
+};
+const fmt = n => num(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const fmtBal = n => ui.hideBal ? '•••••' : fmt(n);
+const fmtSigned = n => {
+  const v = round4(n);
+  return (v > 0 ? '+' : '') + fmt(v);
+};
+const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeFile = s => String(s || 'customer').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'customer';
+const avatarColor = name => {
+  let h = 0;
+  for(const ch of String(name || '؟')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+};
+const avatarLetter = name => {
+  const t = String(name || '').trim();
+  return t ? t[0] : '؟';
+};
+
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
+}
+
+/* UI Prefs (isolated from rasidi_app_v2) */
+function loadUI(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(KEY_UI) || '{}');
+    if(saved && (saved.theme === 'dark' || saved.theme === 'light')) ui.theme = saved.theme;
+    if(saved && typeof saved.hideBal === 'boolean') ui.hideBal = saved.hideBal;
+  }catch{}
+  applyUI();
+}
+function saveUI(){
+  try{ localStorage.setItem(KEY_UI, JSON.stringify({ theme: ui.theme, hideBal: ui.hideBal })); }catch{}
+}
+function applyUI(){
+  document.documentElement.setAttribute('data-theme', ui.theme);
+  $('themeMeta').setAttribute('content', ui.theme === 'dark' ? '#0b0e14' : '#0a74da');
+  $('toggleThemeBtn').innerHTML = ui.theme === 'dark' ? ICONS.sun : ICONS.moon;
+  $('togglePrivacyBtn').innerHTML = ui.hideBal ? ICONS.eyeOff : ICONS.eye;
+  $('togglePrivacyBtn').classList.toggle('active', ui.hideBal);
+}
+
+/* Custom Confirmation Dialog */
+function askConfirm({ title = 'تأكيد', message = '', okText = 'تأكيد', tone = 'danger' }){
+  return new Promise(resolve => {
+    if(confirmResolver){ confirmResolver(false); confirmResolver = null; }
+    confirmResolver = resolve;
+    $('confirmTitle').textContent = title;
+    $('confirmMsg').textContent = message;
+    $('confirmOkBtn').textContent = okText;
+    const ico = $('confirmIco');
+    const okBtn = $('confirmOkBtn');
+    ico.className = 'confirm-ico' + (tone === 'warn' ? ' warn' : (tone === 'info' ? ' info' : ''));
+    ico.innerHTML = tone === 'warn' ? ICONS.warnBig : (tone === 'info' ? ICONS.infoBig : ICONS.trashBig);
+    okBtn.className = tone === 'warn' ? 'btn-warn' : (tone === 'info' ? 'btn-soft' : 'btn-danger');
+    $('confirmModal').classList.add('open');
+    $('confirmModal').setAttribute('aria-hidden', 'false');
+  });
+}
+function resolveConfirm(val){
+  $('confirmModal').classList.remove('open');
+  $('confirmModal').setAttribute('aria-hidden', 'true');
+  if(confirmResolver){
+    const fn = confirmResolver;
+    confirmResolver = null;
+    fn(val);
+  }
+}
+
+/* Sheets Management */
+function openSheet(id){
+  document.querySelectorAll('.sheet-backdrop.open').forEach(el => {
+    if(el.id !== id) closeSheet(el.id, false);
+  });
+  const el = $(id);
+  if(!el) return;
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+}
+function closeSheet(id, updateScroll = true){
+  const el = $(id);
+  if(!el) return;
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden', 'true');
+  if(updateScroll && !document.querySelector('.sheet-backdrop.open')){
+    document.body.classList.remove('modal-open');
+  }
+}
+function closeAllSheets(){
+  document.querySelectorAll('.sheet-backdrop.open').forEach(el => {
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  });
+  document.body.classList.remove('modal-open');
+}
+
+/* Tab Switching */
+function switchTab(tab){
+  if(!['home','record','history','customers'].includes(tab)) return;
+  ui.tab = tab;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  if(tab === 'record') preview();
+  if(tab === 'history') renderHistory();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* Core Data Logic (Identical to v8) */
+function getCustomerById(id){
+  return state.customers.find(c => c.id === id) || null;
+}
+function getActiveCustomer(){
+  if(state.activeCustomerId){
+    const found = getCustomerById(state.activeCustomerId);
+    if(found) return found;
+  }
+  state.activeCustomerId = state.customers.length ? state.customers[0].id : null;
+  return state.activeCustomerId ? getCustomerById(state.activeCustomerId) : null;
+}
+function sortAsc(a, b){
+  return String(a.date || '').localeCompare(String(b.date || ''))
+    || String(a.createdAt || '').localeCompare(String(b.createdAt || ''))
+    || String(a.id || '').localeCompare(String(b.id || ''));
+}
+function sortDesc(a, b){
+  return sortAsc(b, a);
+}
+function recalculateCustomer(cid){
+  const list = state.entries.filter(e => e.customerId === cid).sort(sortAsc);
+  let balance = 0;
+  for(const e of list){
+    e.previous = round4(balance);
+    if(e.type === 'reset'){
+      e.material = 0;
+      e.rise = 0;
+      e.added = 0;
+      e.adjustment = round4(-balance);
+      e.remaining = 0;
+    } else if(e.type === 'topup'){
+      e.material = 0;
+      e.rise = 0;
+      e.added = Math.max(0, num(e.added));
+      e.adjustment = 0;
+      e.remaining = round4(balance + e.added);
+    } else {
+      e.type = 'sale';
+      e.material = Math.max(0, num(e.material));
+      e.rate = Math.max(0, num(e.rate));
+      e.added = Math.max(0, num(e.added));
+      e.rise = round4(e.material * e.rate);
+      e.adjustment = 0;
+      e.remaining = round4(balance + e.added - e.rise);
+    }
+    balance = e.remaining;
+  }
+}
+function customerEntriesDesc(cid){
+  return state.entries.filter(e => e.customerId === cid).sort(sortDesc);
+}
+function customerBalance(cid){
+  const list = customerEntriesDesc(cid);
+  return list.length ? round4(list[0].remaining) : 0;
+}
+function customerEntryCount(cid){
+  let count = 0;
+  for(const e of state.entries){ if(e.customerId === cid) count++; }
+  return count;
+}
+function totalAllBalances(){
+  return round4(state.customers.reduce((sum, c) => sum + customerBalance(c.id), 0));
+}
+function persist(){
+  localStorage.setItem(KEY_V2, JSON.stringify({
+    app: 'rasidi',
+    version: 2,
+    activeCustomerId: state.activeCustomerId,
+    customers: state.customers,
+    entries: state.entries
+  }));
+}
+function load(){
+  let migrated = false;
+  try{
+    const rawV2 = localStorage.getItem(KEY_V2);
+    if(rawV2){
+      const parsed = JSON.parse(rawV2);
+      if(parsed && Array.isArray(parsed.customers) && Array.isArray(parsed.entries)){
+        state = {
+          version: 2,
+          activeCustomerId: parsed.activeCustomerId || null,
+          customers: parsed.customers,
+          entries: parsed.entries
+        };
+        normalizeState();
+        return false;
+      }
+    }
+  }catch{}
+
+  try{
+    const rawV1 = localStorage.getItem(KEY_V1);
+    if(rawV1){
+      const oldEntries = JSON.parse(rawV1);
+      if(Array.isArray(oldEntries) && oldEntries.length){
+        const defCust = {
+          id: uid('c'),
+          name: 'الزبون الرئيسي',
+          phone: '',
+          defaultRate: 150,
+          note: 'تم نقله تلقائياً من السجل السابق',
+          createdAt: nowISO()
+        };
+        state.customers = [defCust];
+        state.activeCustomerId = defCust.id;
+        state.entries = oldEntries.map(e => ({
+          id: e.id || uid('e'),
+          customerId: defCust.id,
+          type: e.type === 'topup' ? 'topup' : (e.type === 'reset' ? 'reset' : 'sale'),
+          date: typeof e.date === 'string' ? e.date : today(),
+          material: Math.max(0, num(e.material)),
+          added: Math.max(0, num(e.added)),
+          rate: Math.max(0, num(e.rate ?? 150)),
+          previous: num(e.previous),
+          rise: num(e.rise),
+          adjustment: num(e.adjustment),
+          remaining: num(e.remaining),
+          note: e.note || '',
+          createdAt: e.createdAt || nowISO()
+        }));
+        recalculateCustomer(defCust.id);
+        persist();
+        migrated = true;
+      }
+    }
+  }catch{}
+  return migrated;
+}
+function normalizeState(){
+  const ids = new Set(state.customers.map(c => c.id));
+  const orphans = state.entries.filter(e => !ids.has(e.customerId));
+  if(orphans.length){
+    const fallback = {
+      id: uid('c'),
+      name: 'حساب غير مصنف',
+      phone: '',
+      defaultRate: 150,
+      note: 'حركات بدون زبون محدد',
+      createdAt: nowISO()
+    };
+    state.customers.push(fallback);
+    orphans.forEach(e => { e.customerId = fallback.id; });
+  }
+  state.customers.forEach(c => recalculateCustomer(c.id));
+  getActiveCustomer();
+}
+function syncCustomerDefaults(){
+  const c = getActiveCustomer();
+  $('rate').value = c ? (c.defaultRate ?? 150) : 150;
+}
+
+function selectCustomer(id, goHome = false){
+  if(!getCustomerById(id)) return;
+  const changed = id !== state.activeCustomerId;
+  state.activeCustomerId = id;
+  if(changed){
+    $('material').value = '';
+    $('addAmount').value = '0';
+    $('entryNote').value = '';
+    syncCustomerDefaults();
+    try{ persist(); }catch{}
+  }
+  render();
+  if(goHome) switchTab('home');
+}
+
+/* Previews */
+function preview(){
+  const c = getActiveCustomer();
+  const prev = c ? customerBalance(c.id) : 0;
+  const add = Math.max(0, num($('addAmount').value));
+  const mat = Math.max(0, num($('material').value));
+  const rate = Math.max(0, num($('rate').value));
+  const rise = round4(mat * rate);
+  const remain = round4(prev + add - rise);
+  $('prevPreview').textContent = fmtBal(prev);
+  $('addPreview').textContent = '+ ' + fmt(add);
+  $('risePreview').textContent = fmt(rise);
+  $('remainingPreview').textContent = fmtBal(remain);
+  $('remainingPreview').style.color = remain < 0 ? 'var(--red)' : 'var(--green)';
+}
+function updateTopUpPreview(){
+  const c = getActiveCustomer();
+  const prev = c ? customerBalance(c.id) : 0;
+  const add = Math.max(0, num($('topUpAmount').value));
+  $('topUpPrevPreview').textContent = fmtBal(prev);
+  $('topUpAfterPreview').textContent = fmtBal(round4(prev + add));
+}
+
+/* Renderers */
+function buildEntryCardHTML(e){
+  const cname = getCustomerById(e.customerId)?.name || 'زبون محذوف';
+  const isTopup = e.type === 'topup';
+  const isReset = e.type === 'reset';
+  const addedInSale = !isTopup && !isReset && num(e.added) > 0;
+  const remColorNeg = num(e.remaining) < 0;
+
+  const icoClass = isReset ? 'reset' : (isTopup ? 'topup' : 'sale');
+  const icoSvg = isReset ? ICONS.reset : (isTopup ? ICONS.topup : ICONS.sale);
+  const typeLabel = isReset ? 'تصفير رصيد' : (isTopup ? 'إضافة رصيد' : 'بيع مادة');
+
+  let chipsHtml = '';
+  if(isReset){
+    chipsHtml = `
+      <span class="stat-chip">قبل التصفير: <strong class="ltr-num">${fmtBal(e.previous)}</strong></span>
+      <span class="stat-chip">التسوية: <strong class="ltr-num" style="color:var(--purple)">${ui.hideBal ? '••••' : fmtSigned(e.adjustment)}</strong></span>
+    `;
+  } else if(isTopup){
+    chipsHtml = `
+      <span class="stat-chip">المضاف: <strong class="ltr-num" style="color:var(--green)">+${fmtBal(e.added)}</strong></span>
+      <span class="stat-chip">السابق: <strong class="ltr-num">${fmtBal(e.previous)}</strong></span>
+    `;
+  } else {
+    chipsHtml = `
+      <span class="stat-chip">المادة: <strong class="ltr-num">${fmt(e.material)}</strong></span>
+      <span class="stat-chip">الصاعد: <strong class="ltr-num" style="color:var(--amber)">${fmtBal(e.rise)}</strong></span>
+      ${addedInSale ? `<span class="stat-chip">المضاف: <strong class="ltr-num" style="color:var(--green)">+${fmtBal(e.added)}</strong></span>` : ''}
+    `;
+  }
+
+  return `<article class="entry-card${isReset ? ' reset-entry' : ''}">
+    <div class="entry-top">
+      <div class="entry-left">
+        <div class="entry-ico ${icoClass}">${icoSvg}</div>
+        <div class="entry-info">
+          <div class="entry-title-row">
+            <span class="entry-type">${typeLabel}</span>
+            <span class="badge">${safe(cname)}</span>
+          </div>
+          <div class="entry-date"><span class="ltr-num">${safe(formatDate(e.date))}</span></div>
+        </div>
+      </div>
+      <div class="entry-remain-box">
+        <div class="entry-remain-lbl">الباقي</div>
+        <div class="entry-remain-val${remColorNeg ? ' neg' : ''}">${fmtBal(e.remaining)}</div>
+      </div>
+    </div>
+    <div class="entry-stats">${chipsHtml}</div>
+    ${e.note ? `<div class="entry-note">ملاحظة: ${safe(e.note)}</div>` : ''}
+    <div class="entry-foot">
+      <button type="button" class="mini-act" data-copy="${safe(e.id)}">${ICONS.copy}<span>نسخ</span></button>
+      <button type="button" class="mini-act" data-edit="${safe(e.id)}">${ICONS.edit}<span>تعديل</span></button>
+      <button type="button" class="mini-act del" data-delete="${safe(e.id)}">${ICONS.trash}<span>حذف</span></button>
+    </div>
+  </article>`;
+}
+
+function bindEntryActions(root){
+  root.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyEntry(b.dataset.copy)));
+  root.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => startEdit(b.dataset.edit)));
+  root.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', () => deleteEntry(b.dataset.delete)));
+}
+
+function renderHomeStrip(){
+  const strip = $('homeCustomerStrip');
+  const active = getActiveCustomer();
+  const chips = state.customers.map(c => {
+    const bal = customerBalance(c.id);
+    const isAct = active && active.id === c.id;
+    return `<button type="button" class="c-pill${isAct ? ' active' : ''}" data-pick="${safe(c.id)}">
+      <span class="c-pill-name">${safe(c.name)}</span>
+      <span class="c-pill-bal${bal < 0 ? ' neg' : ''}">${fmtBal(bal)}</span>
+    </button>`;
+  }).join('');
+  strip.innerHTML = chips + `<button type="button" class="c-pill add-pill" id="stripAddCustBtn">＋ زبون جديد</button>`;
+  strip.querySelectorAll('[data-pick]').forEach(btn => {
+    btn.addEventListener('click', () => selectCustomer(btn.dataset.pick));
+  });
+  $('stripAddCustBtn').addEventListener('click', openAddCustomer);
+}
+
+function renderActiveHero(){
+  const c = getActiveCustomer();
+  const hasCust = !!c;
+  const totalBal = totalAllBalances();
+
+  $('totalCustomersPill').textContent = fmt(state.customers.length);
+  $('totalAllBalancesPill').textContent = fmtBal(totalBal);
+  $('totalAllBalancesPill').className = 'mini-stat-val ' + (totalBal < 0 ? 'neg' : 'pos');
+  $('dirSummaryHint').textContent = `${fmt(state.customers.length)} حسابات مستقلة • كل عملية معزولة`;
+
+  $('heroEditCustomerBtn').disabled = !hasCust;
+  $('openTopUpBtn').disabled = !hasCust;
+  $('goRecordBtn').disabled = !hasCust;
+  $('saveBtn').disabled = !hasCust;
+  $('csvCustomerBtn').disabled = !hasCust;
+
+  if(!hasCust){
+    $('topSubTitle').textContent = 'أضف أول زبون للبدء';
+    $('heroCustomerName').textContent = 'لا يوجد زبون محدد';
+    $('heroMetaLine').style.display = 'none';
+    $('currentBalance').textContent = fmtBal(0);
+    $('currentBalance').classList.remove('neg');
+    $('entriesCount').textContent = '0 حركة مسجلة';
+    $('lastUpdate').textContent = 'ابدأ بإضافة زبون';
+    $('activeRatePill').textContent = 'قيمة المادة: —';
+    $('formCustomerName').textContent = 'أضف زبوناً أولاً';
+    $('formCustomerBal').textContent = 'الرصيد الحالي: 0';
+    $('formCustomerBanner').classList.add('warn');
+    $('saveBtnLabel').textContent = 'أضف زبوناً أولاً';
+    $('recentList').innerHTML = `<div class="card empty">
+      <div class="empty-ico">${ICONS.sale}</div>
+      <strong>ماكو حسابات زبائن بعد</strong>
+      <span>اضغط «＋ زبون جديد» فوق حتى تبدأ تسجّل المبيعات لكل زبون على حدة.</span>
+    </div>`;
+    return;
+  }
+
+  const bal = customerBalance(c.id);
+  const list = customerEntriesDesc(c.id);
+
+  $('topSubTitle').textContent = `حساب: ${c.name}`;
+  $('heroCustomerName').textContent = c.name;
+  if(c.phone || c.note){
+    const parts = [];
+    if(c.phone){
+      const tel = c.phone.replace(/[^\d+]/g, '');
+      parts.push(`<a href="tel:${safe(tel)}">${safe(c.phone)}</a>`);
+    }
+    if(c.note) parts.push(`<span>${safe(c.note)}</span>`);
+    $('heroMetaLine').innerHTML = parts.join('<span>•</span>');
+    $('heroMetaLine').style.display = 'flex';
+  } else {
+    $('heroMetaLine').style.display = 'none';
+  }
+
+  $('currentBalance').textContent = fmtBal(bal);
+  $('currentBalance').classList.toggle('neg', bal < 0);
+  $('entriesCount').textContent = `${list.length} ${list.length === 1 ? 'حركة مسجلة' : 'حركات مسجلة'}`;
+  $('lastUpdate').textContent = list.length ? `آخر حركة: ${formatDate(list[0].date)}` : 'لا توجد حركات بعد';
+  $('activeRatePill').innerHTML = `قيمة المادة: <span class="ltr-num">${fmt(c.defaultRate ?? 150)}</span>`;
+
+  $('formCustomerName').textContent = c.name;
+  $('formCustomerBal').innerHTML = `الرصيد الحالي: <strong class="ltr-num">${fmtBal(bal)}</strong>`;
+  $('formCustomerBanner').classList.remove('warn');
+  $('saveBtnLabel').textContent = `حفظ الحركة في حساب «${c.name}»`;
+
+  const recentRoot = $('recentList');
+  if(!list.length){
+    recentRoot.innerHTML = `<div class="card empty">
+      <div class="empty-ico">${ICONS.sale}</div>
+      <strong>ماكو حركات لـ «${safe(c.name)}» بعد</strong>
+      <span>استخدم «إضافة رصيد» أو «تسجيل بيع» بالبطاقة أعلاه.</span>
+    </div>`;
+  } else {
+    recentRoot.innerHTML = list.slice(0, 3).map(buildEntryCardHTML).join('');
+    bindEntryActions(recentRoot);
+  }
+}
+
+function renderCustomersDir(){
+  const root = $('customersList');
+  if(!state.customers.length){
+    root.innerHTML = `<div class="empty">
+      <div class="empty-ico">${ICONS.infoBig}</div>
+      <strong>ماكو حسابات زبائن بعد</strong>
+      <span>اضغط «زبون جديد» لإضافة أول حساب مستقل.</span>
+    </div>`;
+    return;
+  }
+
+  const q = $('customerSearch').value.trim().toLowerCase();
+  const filtered = state.customers.filter(c =>
+    !q || c.name.toLowerCase().includes(q) || String(c.phone || '').toLowerCase().includes(q)
+  );
+  if(!filtered.length){
+    root.innerHTML = '<div class="empty"><strong>ماكو نتائج مطابقة</strong><span>جرّب اسماً أو رقماً آخر.</span></div>';
+    return;
+  }
+
+  const active = getActiveCustomer();
+  root.innerHTML = filtered.map(c => {
+    const bal = customerBalance(c.id);
+    const cnt = customerEntryCount(c.id);
+    const isAct = active && active.id === c.id;
+    const subParts = [`${cnt} ${cnt === 1 ? 'حركة' : 'حركات'}`, `القيمة: ${fmt(c.defaultRate ?? 150)}`];
+    if(c.phone) subParts.push(c.phone);
+    return `<div class="cust-row${isAct ? ' active' : ''}">
+      <button type="button" class="cust-row-main" data-select-dir="${safe(c.id)}">
+        <span class="avatar" style="background:${avatarColor(c.name)}">${safe(avatarLetter(c.name))}</span>
+        <span class="cust-row-info">
+          <span class="cust-row-name">${safe(c.name)}${isAct ? '<span class="active-dot">نشط</span>' : ''}</span>
+          <span class="cust-row-sub">${safe(subParts.join(' • '))}</span>
+        </span>
+      </button>
+      <div class="cust-row-side">
+        <span class="cust-row-bal${bal < 0 ? ' neg' : ''}">${fmtBal(bal)}</span>
+        <button type="button" class="row-edit-btn" data-edit-cust="${safe(c.id)}" title="تعديل وتصفير الرصيد" aria-label="تعديل ${safe(c.name)}">${ICONS.gear}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  root.querySelectorAll('[data-select-dir]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectCustomer(btn.dataset.selectDir, true);
+    });
+  });
+  root.querySelectorAll('[data-edit-cust]').forEach(btn => {
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      openEditCustomer(btn.dataset.editCust);
+    });
+  });
+}
+
+function renderPickerList(){
+  const root = $('pickerList');
+  if(!state.customers.length){
+    root.innerHTML = '<div class="empty"><strong>ماكو حسابات زبائن بعد</strong></div>';
+    return;
+  }
+  const q = $('pickerSearch').value.trim().toLowerCase();
+  const filtered = state.customers.filter(c =>
+    !q || c.name.toLowerCase().includes(q) || String(c.phone || '').toLowerCase().includes(q)
+  );
+  if(!filtered.length){
+    root.innerHTML = '<div class="empty"><span>ماكو زبون مطابق للبحث.</span></div>';
+    return;
+  }
+  const active = getActiveCustomer();
+  root.innerHTML = filtered.map(c => {
+    const bal = customerBalance(c.id);
+    const isAct = active && active.id === c.id;
+    return `<div class="cust-row${isAct ? ' active' : ''}">
+      <button type="button" class="cust-row-main" data-pick-modal="${safe(c.id)}">
+        <span class="avatar" style="background:${avatarColor(c.name)}">${safe(avatarLetter(c.name))}</span>
+        <span class="cust-row-info">
+          <span class="cust-row-name">${safe(c.name)}${isAct ? '<span class="active-dot">نشط</span>' : ''}</span>
+          <span class="cust-row-sub">${customerEntryCount(c.id)} حركة • القيمة ${fmt(c.defaultRate ?? 150)}</span>
+        </span>
+      </button>
+      <span class="cust-row-bal${bal < 0 ? ' neg' : ''}">${fmtBal(bal)}</span>
+    </div>`;
+  }).join('');
+  root.querySelectorAll('[data-pick-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectCustomer(btn.dataset.pickModal, false);
+      closeSheet('pickerSheet');
+    });
+  });
+}
+
+function getScopeEntries(){
+  if(ui.scope === 'all'){
+    return [...state.entries].sort(sortDesc);
+  }
+  const c = getActiveCustomer();
+  return c ? customerEntriesDesc(c.id) : [];
+}
+
+function updateReport(){
+  const active = getActiveCustomer();
+  const baseRows = getScopeEntries();
+  const now = new Date();
+  const todayStr = today();
+  let startStr = null;
+  if(ui.period === 'week'){
+    const s = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    s.setDate(s.getDate() - 6);
+    startStr = `${s.getFullYear()}-${String(s.getMonth()+1).padStart(2,'0')}-${String(s.getDate()).padStart(2,'0')}`;
+  } else if(ui.period === 'month'){
+    startStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;
+  }
+
+  const rows = startStr
+    ? baseRows.filter(e => e.date >= startStr && e.date <= todayStr)
+    : baseRows;
+
+  $('reportScopeHint').textContent = ui.scope === 'all' ? 'جميع الزبائن' : (active ? active.name : 'لا يوجد زبون');
+  const resetsCount = rows.filter(e => e.type === 'reset').length;
+  $('reportCount').textContent = fmt(rows.length);
+  $('reportMaterials').textContent = fmt(round4(rows.reduce((s, e) => s + (e.type === 'sale' ? num(e.material) : 0), 0)));
+  $('reportRise').textContent = fmtBal(round4(rows.reduce((s, e) => s + (e.type === 'sale' ? num(e.rise) : 0), 0)));
+  $('reportAdded').textContent = fmtBal(round4(rows.reduce((s, e) => s + (e.type === 'reset' ? 0 : num(e.added)), 0)));
+  $('reportResets').textContent = fmt(resetsCount);
+  $('reportResetRow').style.display = resetsCount > 0 ? 'flex' : 'none';
+}
+
+function renderHistory(){
+  const root = $('history');
+  const baseRows = getScopeEntries();
+  updateReport();
+
+  document.querySelectorAll('[data-scope]').forEach(b => b.classList.toggle('active', b.dataset.scope === ui.scope));
+  document.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('active', b.dataset.period === ui.period));
+
+  if(!state.customers.length){
+    $('historyCountHint').textContent = '0 حركة';
+    root.innerHTML = `<div class="card empty"><div class="empty-ico">${ICONS.infoBig}</div><strong>أضف أول زبون للبدء</strong><span>بعد إضافة زبون ستظهر حركاته هنا بشكل مستقل.</span></div>`;
+    return;
+  }
+  if(!baseRows.length){
+    $('historyCountHint').textContent = '0 حركة';
+    root.innerHTML = `<div class="card empty"><div class="empty-ico">${ICONS.sale}</div><strong>ماكو حركات محفوظة ${ui.scope === 'all' ? 'بعد' : 'لهذا الزبون بعد'}</strong><span>ابدأ من تبويب «تسجيل» لإضافة أول حركة.</span></div>`;
+    return;
+  }
+
+  const query = $('searchHistory').value.trim().toLowerCase();
+  const visible = baseRows.filter(e => {
+    if(!query) return true;
+    const cname = (getCustomerById(e.customerId)?.name || '').toLowerCase();
+    const typeText = e.type === 'reset' ? 'تصفير رصيد تسوية' : (e.type === 'topup' ? 'إضافة رصيد' : 'بيع مادة');
+    return cname.includes(query)
+      || typeText.includes(query)
+      || String(e.date || '').includes(query)
+      || formatDate(e.date).includes(query)
+      || String(e.material ?? '').includes(query)
+      || String(e.rise ?? '').includes(query)
+      || String(e.added ?? '').includes(query)
+      || String(e.adjustment ?? '').includes(query)
+      || String(e.remaining ?? '').includes(query)
+      || String(e.note || '').toLowerCase().includes(query);
+  });
+
+  $('historyCountHint').textContent = `${fmt(visible.length)} ${visible.length === 1 ? 'حركة' : 'حركات'}`;
+  if(!visible.length){
+    root.innerHTML = '<div class="card empty"><strong>ماكو نتائج مطابقة للبحث</strong><span>جرّب كلمة بحث ثانية أو امسح مربع البحث.</span></div>';
+    return;
+  }
+
+  root.innerHTML = visible.map(buildEntryCardHTML).join('');
+  bindEntryActions(root);
+}
+
+function render(){
+  renderHomeStrip();
+  renderActiveHero();
+  renderCustomersDir();
+  renderHistory();
+  preview();
+}
+
+/* Record Mode Helper (keeps exact same form & calculation) */
+function setRecordMode(mode){
+  const isTopup = mode === 'topup';
+  $('modeSaleBtn').classList.toggle('active', !isTopup);
+  $('modeTopupBtn').classList.toggle('active', isTopup);
+  if(isTopup){
+    $('material').value = '';
+    $('materialFieldWrap').style.opacity = '.55';
+    $('rateFieldWrap').style.opacity = '.55';
+    preview();
+    setTimeout(() => $('addAmount').focus(), 40);
+  } else {
+    $('materialFieldWrap').style.opacity = '1';
+    $('rateFieldWrap').style.opacity = '1';
+    setTimeout(() => $('material').focus(), 40);
+  }
+}
+
+/* Actions */
+function openAddCustomer(){
+  $('newCustName').value = '';
+  $('newCustPhone').value = '';
+  $('newCustRate').value = '150';
+  $('newCustOpening').value = '';
+  $('newCustNote').value = '';
+  openSheet('addCustomerSheet');
+  setTimeout(() => $('newCustName').focus(), 180);
+}
+
+function addCustomer(){
+  const name = $('newCustName').value.trim();
+  const phone = $('newCustPhone').value.trim();
+  const rateRaw = $('newCustRate').value.trim();
+  const defaultRate = rateRaw === '' ? 150 : Math.max(0, num(rateRaw));
+  const opening = Math.max(0, num($('newCustOpening').value));
+  const note = $('newCustNote').value.trim();
+
+  if(!name){ toast('أدخل اسم الزبون أولاً'); $('newCustName').focus(); return; }
+  if(!Number.isFinite(defaultRate) || !Number.isFinite(opening)){ toast('تحقق من الأرقام المدخلة'); return; }
+  if(state.customers.some(c => c.name.trim().toLowerCase() === name.toLowerCase())){
+    toast('يوجد زبون بهذا الاسم مسبقاً، اختر اسماً مميزاً');
+    return;
+  }
+
+  const prevActive = state.activeCustomerId;
+  const c = { id: uid('c'), name, phone, defaultRate, note, createdAt: nowISO() };
+  state.customers.push(c);
+
+  let openingEntry = null;
+  if(opening > 0){
+    openingEntry = {
+      id: uid('e'),
+      customerId: c.id,
+      type: 'topup',
+      date: today(),
+      material: 0,
+      added: opening,
+      rate: defaultRate,
+      previous: 0,
+      rise: 0,
+      adjustment: 0,
+      remaining: opening,
+      note: 'رصيد افتتاحي',
+      createdAt: nowISO()
+    };
+    state.entries.push(openingEntry);
+    recalculateCustomer(c.id);
+  }
+  state.activeCustomerId = c.id;
+
+  try{
+    persist();
+  }catch{
+    state.customers.pop();
+    if(openingEntry) state.entries.pop();
+    state.activeCustomerId = prevActive;
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  closeSheet('addCustomerSheet');
+  syncCustomerDefaults();
+  render();
+  toast(`تمت إضافة حساب «${c.name}»`);
+}
+
+function openEditCustomer(cid){
+  const c = cid ? getCustomerById(cid) : getActiveCustomer();
+  if(!c) return;
+  targetEditCustomerId = c.id;
+  const bal = customerBalance(c.id);
+  const cnt = customerEntryCount(c.id);
+
+  $('editCustSub').textContent = `حساب: ${c.name}`;
+  $('editCustName').value = c.name;
+  $('editCustPhone').value = c.phone || '';
+  $('editCustRate').value = c.defaultRate ?? 150;
+  $('editCustNote').value = c.note || '';
+  $('resetNote').value = '';
+
+  $('resetCurrentPreview').innerHTML = `الرصيد الحالي: <span class="ltr-num">${fmtBal(bal)}</span>`;
+  $('resetCurrentPreview').className = 'reset-badge' + (bal > 0 ? ' pos' : (bal < 0 ? ' neg' : ''));
+  $('resetKeepHistoryBtn').disabled = bal === 0;
+  $('resetClearHistoryBtn').disabled = (cnt === 0 && bal === 0);
+
+  openSheet('editCustomerSheet');
+}
+
+function applyEditCustomer(){
+  const c = getCustomerById(targetEditCustomerId) || getActiveCustomer();
+  if(!c) return;
+  const name = $('editCustName').value.trim();
+  const phone = $('editCustPhone').value.trim();
+  const rateRaw = $('editCustRate').value.trim();
+  const defaultRate = rateRaw === '' ? 150 : Math.max(0, num(rateRaw));
+  const note = $('editCustNote').value.trim();
+
+  if(!name){ toast('اسم الزبون مطلوب'); return; }
+  if(state.customers.some(x => x.id !== c.id && x.name.trim().toLowerCase() === name.toLowerCase())){
+    toast('يوجد زبون آخر بنفس الاسم');
+    return;
+  }
+
+  const backup = { name: c.name, phone: c.phone, defaultRate: c.defaultRate, note: c.note };
+  c.name = name;
+  c.phone = phone;
+  c.defaultRate = defaultRate;
+  c.note = note;
+
+  try{
+    persist();
+  }catch{
+    Object.assign(c, backup);
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  closeSheet('editCustomerSheet');
+  if(state.activeCustomerId === c.id) syncCustomerDefaults();
+  render();
+  toast('تم تحديث بيانات الزبون');
+}
+
+async function resetBalanceKeepHistory(){
+  const c = getCustomerById(targetEditCustomerId) || getActiveCustomer();
+  if(!c) return;
+  const bal = customerBalance(c.id);
+  if(bal === 0){
+    toast(`رصيد «${c.name}» صفر أصلاً`);
+    return;
+  }
+
+  const ok = await askConfirm({
+    title: 'تصفير مع الاحتفاظ بالسجل',
+    message: `تريد تصفّر رصيد الزبون «${c.name}» من (${fmt(bal)}) إلى (0)؟\nراح يُحفظ قيد «تصفير رصيد» مع بقاء جميع الحركات السابقة، وتقدر تلغيه بحذف هذا القيد بأي وقت.`,
+    okText: 'تصفير إلى 0',
+    tone: 'warn'
+  });
+  if(!ok) return;
+
+  const list = customerEntriesDesc(c.id);
+  const todayStr = today();
+  const resetDate = (list.length && list[0].date > todayStr) ? list[0].date : todayStr;
+  const note = $('resetNote').value.trim() || 'تصفير الرصيد من خيارات التعديل';
+
+  const entry = {
+    id: uid('e'),
+    customerId: c.id,
+    type: 'reset',
+    date: resetDate,
+    material: 0,
+    added: 0,
+    rate: c.defaultRate ?? 150,
+    previous: bal,
+    rise: 0,
+    adjustment: round4(-bal),
+    remaining: 0,
+    note,
+    createdAt: nowISO()
+  };
+
+  state.entries.push(entry);
+  recalculateCustomer(c.id);
+
+  try{
+    persist();
+  }catch{
+    state.entries = state.entries.filter(x => x.id !== entry.id);
+    recalculateCustomer(c.id);
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  $('resetNote').value = '';
+  closeSheet('editCustomerSheet');
+  render();
+  toast(`تم تصفير رصيد «${c.name}» إلى 0 مع الاحتفاظ بالسجل`);
+}
+
+async function resetBalanceClearHistory(){
+  const c = getCustomerById(targetEditCustomerId) || getActiveCustomer();
+  if(!c) return;
+  const bal = customerBalance(c.id);
+  const count = customerEntryCount(c.id);
+  if(count === 0 && bal === 0){
+    toast(`حساب «${c.name}» مصفّر وفارغ أصلاً`);
+    return;
+  }
+
+  const ok = await askConfirm({
+    title: 'تصفير وحذف السجل',
+    message: `تريد تصفّر رصيد «${c.name}» (${fmt(bal)}) وتحذف جميع حركاته (${count}) نهائياً؟\nسيبقى حساب الزبون موجوداً برصيد 0، ولا تتأثر أرصدة باقي الزبائن.`,
+    okText: 'تصفير وحذف السجل',
+    tone: 'danger'
+  });
+  if(!ok) return;
+
+  const prevEntries = [...state.entries];
+  state.entries = state.entries.filter(e => e.customerId !== c.id);
+
+  try{
+    persist();
+  }catch{
+    state.entries = prevEntries;
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  $('resetNote').value = '';
+  closeAllSheets();
+  render();
+  toast(`تم تصفير رصيد «${c.name}» وحذف سجل حركاته`);
+}
+
+async function deleteCustomer(){
+  const c = getCustomerById(targetEditCustomerId) || getActiveCustomer();
+  if(!c) return;
+  const count = customerEntryCount(c.id);
+
+  const ok = await askConfirm({
+    title: 'حذف حساب الزبون',
+    message: `تريد تحذف حساب الزبون «${c.name}» وجميع حركاته (${count})؟\nهذا الإجراء ما يأثر على أرصدة باقي الزبائن.`,
+    okText: 'حذف الحساب',
+    tone: 'danger'
+  });
+  if(!ok) return;
+
+  const prevCustomers = [...state.customers];
+  const prevEntries = [...state.entries];
+  const prevActive = state.activeCustomerId;
+
+  state.customers = state.customers.filter(x => x.id !== c.id);
+  state.entries = state.entries.filter(e => e.customerId !== c.id);
+  if(state.activeCustomerId === c.id){
+    state.activeCustomerId = state.customers.length ? state.customers[0].id : null;
+  }
+
+  try{
+    persist();
+  }catch{
+    state.customers = prevCustomers;
+    state.entries = prevEntries;
+    state.activeCustomerId = prevActive;
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  closeAllSheets();
+  syncCustomerDefaults();
+  render();
+  toast(`تم حذف حساب «${c.name}»`);
+}
+
+function save(){
+  const c = getActiveCustomer();
+  if(!c){ toast('أضف زبوناً أو اختر حساب زبون أولاً'); return; }
+
+  const date = $('entryDate').value || today();
+  const material = Math.max(0, num($('material').value));
+  const added = Math.max(0, num($('addAmount').value));
+  const rate = Math.max(0, num($('rate').value));
+  const note = $('entryNote').value.trim();
+
+  if(!Number.isFinite(material) || !Number.isFinite(added) || !Number.isFinite(rate)){
+    toast('تحقق من الأرقام المدخلة');
+    return;
+  }
+  if(material === 0 && added === 0){
+    toast('أدخل عدد المواد أو مبلغ الإضافة');
+    return;
+  }
+
+  const type = (material === 0 && added > 0) ? 'topup' : 'sale';
+  const entry = {
+    id: uid('e'),
+    customerId: c.id,
+    type,
+    date,
+    material: type === 'topup' ? 0 : material,
+    added,
+    rate,
+    previous: 0,
+    rise: 0,
+    adjustment: 0,
+    remaining: 0,
+    note,
+    createdAt: nowISO()
+  };
+
+  state.entries.push(entry);
+  recalculateCustomer(c.id);
+
+  try{
+    persist();
+  }catch{
+    state.entries = state.entries.filter(x => x.id !== entry.id);
+    recalculateCustomer(c.id);
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  $('material').value = '';
+  $('addAmount').value = '0';
+  $('entryNote').value = '';
+  $('entryDate').value = today();
+  $('modeSaleBtn').classList.add('active');
+  $('modeTopupBtn').classList.remove('active');
+  $('materialFieldWrap').style.opacity = '1';
+  $('rateFieldWrap').style.opacity = '1';
+  render();
+  toast(`تم حفظ الحركة في حساب «${c.name}»`);
+  switchTab('home');
+}
+
+function openTopUp(){
+  const c = getActiveCustomer();
+  if(!c) return;
+  $('topUpCustSub').textContent = `حساب: ${c.name}`;
+  $('topUpAmount').value = '';
+  $('topUpNote').value = '';
+  updateTopUpPreview();
+  openSheet('topUpSheet');
+  setTimeout(() => $('topUpAmount').focus(), 180);
+}
+
+function addTopUp(){
+  const c = getActiveCustomer();
+  if(!c){ toast('أضف زبوناً أو اختر حساب زبون أولاً'); return; }
+  const amount = num($('topUpAmount').value);
+  const note = $('topUpNote').value.trim();
+  if(!Number.isFinite(amount) || amount <= 0){
+    toast('أدخل مبلغاً أكبر من صفر');
+    return;
+  }
+
+  const entry = {
+    id: uid('e'),
+    customerId: c.id,
+    type: 'topup',
+    date: today(),
+    material: 0,
+    added: amount,
+    rate: c.defaultRate ?? 150,
+    previous: 0,
+    rise: 0,
+    adjustment: 0,
+    remaining: 0,
+    note,
+    createdAt: nowISO()
+  };
+
+  state.entries.push(entry);
+  recalculateCustomer(c.id);
+
+  try{
+    persist();
+  }catch{
+    state.entries = state.entries.filter(x => x.id !== entry.id);
+    recalculateCustomer(c.id);
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  closeSheet('topUpSheet');
+  render();
+  toast(`تمت إضافة المبلغ إلى رصيد «${c.name}»`);
+}
+
+function startEdit(id){
+  const e = state.entries.find(x => x.id === id);
+  if(!e) return;
+  const c = getCustomerById(e.customerId);
+  const isTopup = e.type === 'topup';
+  const isReset = e.type === 'reset';
+
+  $('editId').value = e.id;
+  $('editCustomerLabel').textContent = `حساب: ${c ? c.name : '—'}`;
+  $('editDate').value = e.date;
+  $('editMaterial').value = e.material || 0;
+  $('editAdded').value = e.added || 0;
+  $('editRate').value = e.rate ?? 150;
+  $('editNote').value = e.note || '';
+
+  $('editMaterial').disabled = isTopup || isReset;
+  $('editRate').disabled = isTopup || isReset;
+  $('editAdded').disabled = isReset;
+  $('editResetNotice').style.display = isReset ? 'block' : 'none';
+
+  openSheet('editEntrySheet');
+}
+
+function applyEdit(){
+  const e = state.entries.find(x => x.id === $('editId').value);
+  if(!e) return;
+  const date = $('editDate').value || e.date;
+  const material = Math.max(0, num($('editMaterial').value));
+  const added = Math.max(0, num($('editAdded').value));
+  const rate = Math.max(0, num($('editRate').value));
+  const note = $('editNote').value.trim();
+
+  if(e.type === 'sale' && material === 0 && added === 0){
+    toast('أدخل عدد المواد أو مبلغ الإضافة');
+    return;
+  }
+
+  const backup = {
+    date: e.date, material: e.material, added: e.added, rate: e.rate,
+    note: e.note, rise: e.rise, adjustment: e.adjustment, previous: e.previous, remaining: e.remaining
+  };
+  e.date = date;
+  if(e.type === 'reset'){
+    e.material = 0; e.added = 0; e.rise = 0;
+  } else if(e.type === 'topup'){
+    e.material = 0; e.rise = 0; e.added = added; e.rate = rate;
+  } else {
+    e.material = material; e.added = added; e.rate = rate;
+  }
+  e.note = note;
+  recalculateCustomer(e.customerId);
+
+  try{
+    persist();
+  }catch{
+    Object.assign(e, backup);
+    recalculateCustomer(e.customerId);
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  closeSheet('editEntrySheet');
+  render();
+  toast('تم تعديل الحركة وتحديث رصيد الزبون');
+}
+
+async function deleteEntry(id){
+  const idx = state.entries.findIndex(e => e.id === id);
+  if(idx < 0) return;
+  const e = state.entries[idx];
+  const cname = getCustomerById(e.customerId)?.name || 'هذا الزبون';
+  const ok = await askConfirm({
+    title: e.type === 'reset' ? 'حذف قيد التصفير' : 'حذف الحركة',
+    message: e.type === 'reset'
+      ? `تريد تحذف حركة تصفير الرصيد من حساب «${cname}»؟\nراح يرجع رصيد الزبون للحساب اللي قبل التصفير.`
+      : `تريد تحذف هذه الحركة من حساب «${cname}»؟\nراح يعاد حساب رصيد هذا الزبون فقط دون التأثير على البقية.`,
+    okText: 'حذف',
+    tone: 'danger'
+  });
+  if(!ok) return;
+
+  const currentIdx = state.entries.findIndex(x => x.id === id);
+  if(currentIdx < 0) return;
+  const removed = state.entries.splice(currentIdx, 1)[0];
+  recalculateCustomer(removed.customerId);
+
+  try{
+    persist();
+  }catch{
+    state.entries.splice(currentIdx, 0, removed);
+    recalculateCustomer(removed.customerId);
+    toast('تعذر الحفظ في المتصفح');
+    return;
+  }
+
+  if($('editId').value === id) closeSheet('editEntrySheet');
+  render();
+  toast(removed.type === 'reset' ? 'تم حذف قيد التصفير واستعادة الرصيد السابق' : 'تم حذف الحركة وتحديث رصيد الزبون');
+}
+
+async function copyEntry(id){
+  const e = state.entries.find(item => item.id === id);
+  if(!e) return;
+  const cname = getCustomerById(e.customerId)?.name || '—';
+  const lines = [
+    `الزبون: ${cname}`,
+    `التاريخ: ${formatDate(e.date)}`
+  ];
+  if(e.type === 'reset'){
+    lines.push(`النوع: تصفير رصيد`);
+    lines.push(`الرصيد قبل التصفير: ${fmt(e.previous)}`);
+    lines.push(`قيمة التسوية: ${fmtSigned(e.adjustment)}`);
+    lines.push(`الباقي: ${fmt(e.remaining)}`);
+  } else if(e.type === 'topup'){
+    lines.push(`النوع: إضافة رصيد`);
+    lines.push(`المبلغ المضاف: ${fmt(e.added)}`);
+    lines.push(`الباقي: ${fmt(e.remaining)}`);
+  } else {
+    lines.push(`المادة: ${fmt(e.material)}`);
+    lines.push(`الصاعد: ${fmt(e.rise)}`);
+    if(num(e.added) > 0) lines.push(`المضاف: ${fmt(e.added)}`);
+    lines.push(`الباقي: ${fmt(e.remaining)}`);
+  }
+  if(e.note) lines.push(`ملاحظة: ${e.note}`);
+
+  const message = lines.join('\n');
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(message);
+    } else {
+      const area = document.createElement('textarea');
+      area.value = message;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      if(!ok) throw Error('copy failed');
+    }
+    toast('تم نسخ الرسالة');
+  }catch{
+    toast('تعذر النسخ تلقائياً؛ جرّب فتح الملف في متصفح حديث');
+  }
+}
+
+function download(name, content, type){
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCSV(rowsData, filename){
+  const header = ['الزبون','التاريخ','نوع الحركة','الرصيد السابق','المادة','قيمة المادة','الصاعد','المبلغ المضاف','التسوية (التصفير)','الباقي','ملاحظة'];
+  const rows = [header, ...rowsData.map(e => [
+    getCustomerById(e.customerId)?.name || '',
+    e.date,
+    e.type === 'reset' ? 'تصفير رصيد' : (e.type === 'topup' ? 'إضافة رصيد' : 'بيع مادة'),
+    e.previous,
+    e.material,
+    e.rate,
+    e.rise,
+    e.added,
+    e.type === 'reset' ? num(e.adjustment) : '',
+    e.remaining,
+    e.note || ''
+  ])];
+  const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  download(filename, csv, 'text/csv;charset=utf-8');
+  toast('تم تنزيل ملف CSV');
+}
+
+/* Events */
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.addEventListener('click', () => closeSheet(btn.dataset.close));
+});
+document.querySelectorAll('.sheet-backdrop').forEach(bd => {
+  bd.addEventListener('click', ev => { if(ev.target === bd) closeSheet(bd.id); });
+});
+document.addEventListener('keydown', ev => {
+  if(ev.key === 'Escape'){
+    if($('confirmModal').classList.contains('open')) resolveConfirm(false);
+    else closeAllSheets();
+  }
+});
+
+$('confirmOkBtn').addEventListener('click', () => resolveConfirm(true));
+$('confirmCancelBtn').addEventListener('click', () => resolveConfirm(false));
+$('confirmModal').addEventListener('click', ev => { if(ev.target === $('confirmModal')) resolveConfirm(false); });
+
+$('toggleThemeBtn').addEventListener('click', () => {
+  ui.theme = ui.theme === 'dark' ? 'light' : 'dark';
+  applyUI(); saveUI();
+});
+$('togglePrivacyBtn').addEventListener('click', () => {
+  ui.hideBal = !ui.hideBal;
+  applyUI(); saveUI(); render();
+});
+
+$('heroEditCustomerBtn').addEventListener('click', () => openEditCustomer(state.activeCustomerId));
+$('openTopUpBtn').addEventListener('click', openTopUp);
+$('goRecordBtn').addEventListener('click', () => { switchTab('record'); setRecordMode('sale'); });
+$('jumpCustomersCard').addEventListener('click', () => switchTab('customers'));
+$('jumpAllHistoryCard').addEventListener('click', () => { ui.scope = 'all'; switchTab('history'); });
+$('seeAllHistoryBtn').addEventListener('click', () => { ui.scope = 'customer'; switchTab('history'); });
+
+$('switchCustomerBtn').addEventListener('click', () => {
+  $('pickerSearch').value = '';
+  renderPickerList();
+  openSheet('pickerSheet');
+});
+$('pickerSearch').addEventListener('input', renderPickerList);
+$('pickerAddNewBtn').addEventListener('click', openAddCustomer);
+
+$('modeSaleBtn').addEventListener('click', () => setRecordMode('sale'));
+$('modeTopupBtn').addEventListener('click', () => setRecordMode('topup'));
+
+$('openAddCustomerBtn').addEventListener('click', openAddCustomer);
+$('confirmAddCustomer').addEventListener('click', addCustomer);
+$('newCustName').addEventListener('keydown', e => { if(e.key === 'Enter') addCustomer(); });
+$('customerSearch').addEventListener('input', renderCustomersDir);
+
+$('applyEditCustomer').addEventListener('click', applyEditCustomer);
+$('resetKeepHistoryBtn').addEventListener('click', resetBalanceKeepHistory);
+$('resetClearHistoryBtn').addEventListener('click', resetBalanceClearHistory);
+$('deleteCustomerBtn').addEventListener('click', deleteCustomer);
+
+$('confirmTopUp').addEventListener('click', addTopUp);
+$('topUpAmount').addEventListener('input', updateTopUpPreview);
+$('topUpAmount').addEventListener('keydown', e => { if(e.key === 'Enter') addTopUp(); });
+
+$('saveBtn').addEventListener('click', save);
+['material','addAmount','rate'].forEach(id => $(id).addEventListener('input', preview));
+
+document.querySelectorAll('[data-scope]').forEach(btn => {
+  btn.addEventListener('click', () => { ui.scope = btn.dataset.scope; renderHistory(); });
+});
+document.querySelectorAll('[data-period]').forEach(btn => {
+  btn.addEventListener('click', () => { ui.period = btn.dataset.period; renderHistory(); });
+});
+$('searchHistory').addEventListener('input', renderHistory);
+
+$('applyEdit').addEventListener('click', applyEdit);
+
+$('exportBtn').addEventListener('click', () => {
+  download('rasidi-backup-v2.json', JSON.stringify({
+    app: 'rasidi',
+    version: 2,
+    activeCustomerId: state.activeCustomerId,
+    customers: state.customers,
+    entries: state.entries
+  }, null, 2), 'application/json');
+  toast('تم تجهيز النسخة الاحتياطية');
+});
+$('csvCustomerBtn').addEventListener('click', () => {
+  const c = getActiveCustomer();
+  if(!c){ toast('اختر زبوناً أولاً'); return; }
+  exportCSV(customerEntriesDesc(c.id), `rasidi-${safeFile(c.name)}.csv`);
+});
+$('csvAllBtn').addEventListener('click', () => {
+  if(!state.entries.length){ toast('ماكو حركات لتصديرها'); return; }
+  exportCSV([...state.entries].sort(sortDesc), 'rasidi-all-customers.csv');
+});
+
+$('restoreBtn').addEventListener('click', () => $('importFile').click());
+$('importFile').addEventListener('change', async ev => {
+  const file = ev.target.files[0];
+  if(!file) return;
+  try{
+    const parsed = JSON.parse(await file.text());
+    if(parsed && Array.isArray(parsed.customers) && Array.isArray(parsed.entries)){
+      if(parsed.customers.some(c => !c || typeof c.id !== 'string' || typeof c.name !== 'string')) throw Error();
+      if(parsed.entries.some(e => !e || typeof e.date !== 'string')) throw Error();
+      const ok = await askConfirm({
+        title: 'استيراد نسخة احتياطية',
+        message: `استيراد هذه النسخة (${parsed.customers.length} زبائن و${parsed.entries.length} حركة) واستبدال السجل الحالي؟`,
+        okText: 'استيراد',
+        tone: 'info'
+      });
+      if(!ok) return;
+      state = {
+        version: 2,
+        activeCustomerId: parsed.activeCustomerId || null,
+        customers: parsed.customers,
+        entries: parsed.entries
+      };
+      normalizeState();
+      persist();
+      closeAllSheets();
+      syncCustomerDefaults();
+      render();
+      toast('تم استيراد النسخة بنجاح');
+      return;
+    }
+
+    const incoming = Array.isArray(parsed) ? parsed : parsed?.entries;
+    if(!Array.isArray(incoming) || incoming.some(e => !e || typeof e.date !== 'string' || !('remaining' in e))) throw Error();
+    const ok = await askConfirm({
+      title: 'استيراد نسخة قديمة (v1)',
+      message: `هذه نسخة قديمة بدون تقسيم زبائن. استيراد ${incoming.length} حركة داخل حساب «الزبون الرئيسي» واستبدال السجل الحالي؟`,
+      okText: 'استيراد',
+      tone: 'warn'
+    });
+    if(!ok) return;
+    const defCust = {
+      id: uid('c'),
+      name: 'الزبون الرئيسي',
+      phone: '',
+      defaultRate: 150,
+      note: 'مستورد من نسخة قديمة',
+      createdAt: nowISO()
+    };
+    state = {
+      version: 2,
+      activeCustomerId: defCust.id,
+      customers: [defCust],
+      entries: incoming.map(e => ({
+        id: e.id || uid('e'),
+        customerId: defCust.id,
+        type: e.type === 'topup' ? 'topup' : (e.type === 'reset' ? 'reset' : 'sale'),
+        date: e.date,
+        material: Math.max(0, num(e.material)),
+        added: Math.max(0, num(e.added)),
+        rate: Math.max(0, num(e.rate ?? 150)),
+        previous: num(e.previous),
+        rise: num(e.rise),
+        adjustment: num(e.adjustment),
+        remaining: num(e.remaining),
+        note: e.note || '',
+        createdAt: e.createdAt || nowISO()
+      }))
+    };
+    recalculateCustomer(defCust.id);
+    persist();
+    closeAllSheets();
+    syncCustomerDefaults();
+    render();
+    toast('تم استيراد النسخة القديمة داخل «الزبون الرئيسي»');
+  }catch{
+    toast('الملف غير صالح أو لا يحتوي على سجل رصيدي');
+  }finally{
+    ev.target.value = '';
+  }
+});
+
+/* Init */
+loadUI();
+$('entryDate').value = today();
+$('heroDateChip').textContent = '• ' + new Date().toLocaleDateString('ar-IQ', { weekday: 'short', day: 'numeric', month: 'short' });
+const migrated = load();
+syncCustomerDefaults();
+render();
+if(migrated){
+  toast('تم نقل سجلّك السابق تلقائياً إلى حساب «الزبون الرئيسي»');
+}
+})();
+</script>
+</body>
+</html>
